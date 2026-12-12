@@ -55,7 +55,8 @@ public class ModEventHandler {
         }
 
         for(Block block : RRBlock.list){
-            RRBlock blockIn = (RRBlock) block;
+            //RRBlock blockIn = (RRBlock) block;
+            Block blockIn = block;
             if(blockIn != null) {
                 event.getRegistry().register(new RRItemBlock(blockIn, blockIn.getUnlocalizedName().substring(5))
                         .setModelName(Objects.requireNonNull(blockIn.getRegistryName()).toString())
@@ -69,9 +70,9 @@ public class ModEventHandler {
     @SubscribeEvent
     public static void blockRegisterStuff(RegistryEvent.Register<Block> gameRegistry) {
         for(Block block : RRBlock.list){
-            RRBlock rrBlocks = (RRBlock) block;
-            if(rrBlocks != null){
-                gameRegistry.getRegistry().register(rrBlocks);
+            //RRBlock rrBlocks = (RRBlock) block;
+            if(block != null){
+                gameRegistry.getRegistry().register(block);
             }
         }
 

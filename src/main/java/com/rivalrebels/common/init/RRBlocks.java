@@ -1,6 +1,13 @@
 package com.rivalrebels.common.init;
 
 import com.rivalrebels.common.blocks.*;
+import com.rivalrebels.common.blocks.autobuild.BlockBastion;
+import com.rivalrebels.common.blocks.autobuild.BlockBunker;
+import com.rivalrebels.common.blocks.autobuild.BlockMarioTrap;
+import com.rivalrebels.common.blocks.autobuild.BlockMineTrap;
+import com.rivalrebels.common.blocks.autobuild.BlockQuicksandTrap;
+import com.rivalrebels.common.blocks.autobuild.BlockTower;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -25,6 +32,14 @@ public class RRBlocks {
     public static Block reactive;
     public static Block flare;
     public static Block toxic_gas;
+    public static Block conduit;
+
+    public static Block tower_crate;
+    public static Block bunker_crate;
+    public static Block bastion_crate;
+    public static Block mario_trap;
+    public static Block mine_trap;
+    public static Block quicksand_trap;
 
     public static void initBlocks() {
         steel = new Steel(Material.IRON).setSoundType(SoundType.METAL).setCreativeTab(RRItems.nuclear_rr).setHardness(2.0F).setResistance(2.0F);
@@ -46,5 +61,14 @@ public class RRBlocks {
         flare = new Flare("flare", Material.WOOD).setCreativeTab(RRItems.nuclear_rr).setLightLevel(0.5f);
         jumper = new Jumper("jumper", Material.ROCK).setSoundType(SoundType.METAL).setHardness(0.8F).setCreativeTab(RRItems.nuclear_rr);
         toxic_gas = new ToxicGas("toxic_gas", Material.CACTUS).setUnlocalizedName("toxic_gas").setBlockUnbreakable();
+        conduit = new ConduitBlock("conduit", Material.IRON).setCreativeTab(RRItems.nuclear_rr).setHardness(10.0F).setResistance(10.0F);
+
+        // autobuilds:
+        tower_crate = new BlockTower("tower_crate", Material.WOOD).setSoundType(SoundType.WOOD).setCreativeTab(RRItems.nuclear_rr).setHardness(0.5F);
+        bunker_crate = new BlockBunker("bunker_crate", Material.WOOD).setSoundType(SoundType.WOOD).setCreativeTab(RRItems.nuclear_rr).setHardness(0.5F);
+        bastion_crate = new BlockBastion("bastion_crate", Material.IRON).setSoundType(SoundType.METAL).setCreativeTab(RRItems.nuclear_rr).setHardness(0.5F);
+        mario_trap = new BlockMarioTrap("mario_trap", Material.IRON).setSoundType(SoundType.METAL).setCreativeTab(RRItems.nuclear_rr).setHardness(0.5F).setResistance(10.0F);
+        mine_trap = new BlockMineTrap("mine_trap", Material.IRON).setSoundType(SoundType.METAL).setCreativeTab(RRItems.nuclear_rr).setHardness(0.5F).setResistance(10.0F);
+        quicksand_trap = new BlockQuicksandTrap("quicksand_trap", Material.IRON).setSoundType(SoundType.METAL).setCreativeTab(RRItems.nuclear_rr).setHardness(0.5F).setResistance(10.0F);
     }
 }
